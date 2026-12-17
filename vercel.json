@@ -1,5 +1,12 @@
 {
-  "installCommand": "git clone -b stable --depth 1 $(echo aHR0cHM6Ly9naXRodWIuY29tL2ZsdXR0ZXIvZmx1dHRlci5naXQ= | base64 -d) && flutter/bin/flutter config --enable-web",
+  "framework": null,
+  "installCommand": "git clone -b stable --depth 1 https://github.com/flutter/flutter.git && flutter/bin/flutter config --enable-web && flutter/bin/flutter pub get",
   "buildCommand": "flutter/bin/flutter build web --release",
-  "outputDirectory": "build/web"
+  "outputDirectory": "build/web",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
 }
